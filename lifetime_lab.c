@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:07:54 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/11/23 17:15:41 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:39:11 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include "task.h"
+#include "structs.h"
 
 void	*heap_worker(void *arg)
 {

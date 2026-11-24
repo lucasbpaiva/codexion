@@ -6,13 +6,13 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 11:25:46 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/11/24 14:23:09 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:39:32 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <pthread.h>
 #include <stdio.h>
-#include "task.h"
+#include "structs.h"
 
 void	*routine(void *arg)
 {
