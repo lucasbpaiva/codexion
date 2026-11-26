@@ -1,14 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   task.h                                             :+:      :+:    :+:   */
+/*   structs.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:15:52 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/11/24 18:38:01 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/11/26 16:23:35 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef STRUCTS_H
+
+# define STRUCTS_H
 
 typedef struct s_task
 {
@@ -22,7 +26,7 @@ typedef struct s_counter
 	pthread_mutex_t	mutex;
 }	t_counter;
 
-#define CAP 4
+# define CAP 4
 
 typedef struct s_queue
 {
@@ -35,3 +39,12 @@ typedef struct s_queue
 	pthread_cond_t	can_produce;
 	pthread_cond_t	can_consume;
 }	t_queue;
+
+typedef struct s_sync
+{
+	int				ready;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
+}	t_sync;
+
+#endif
