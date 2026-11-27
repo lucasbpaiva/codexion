@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:15:52 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/11/26 17:03:24 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/11/27 15:23:43 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,5 +54,20 @@ typedef struct s_timed
 	pthread_mutex_t	mutex;
 	pthread_cond_t	cond;
 }	t_timed;
+
+# define N 5
+
+typedef struct s_philo
+{
+	int				id;
+	pthread_mutex_t	*left_fork;
+	pthread_mutex_t	*right_fork;
+}	t_philo;
+
+typedef struct s_table
+{
+	pthread_mutex_t	forks[N];
+	t_philo			philos[N];
+}	t_table;
 
 #endif
