@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:15:52 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/11/26 16:23:35 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:03:24 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,5 +46,13 @@ typedef struct s_sync
 	pthread_mutex_t	mutex;
 	pthread_cond_t	cond;
 }	t_sync;
+
+typedef struct s_timed
+{
+	int				ready;
+	long			timeout_ms;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
+}	t_timed;
 
 #endif
