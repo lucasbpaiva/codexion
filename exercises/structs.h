@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:15:52 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/11/27 15:23:43 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/11/27 17:25:18 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,5 +69,11 @@ typedef struct s_table
 	pthread_mutex_t	forks[N];
 	t_philo			philos[N];
 }	t_table;
+
+typedef struct s_stop
+{
+	int				flag;
+	pthread_mutex_t	mutex;
+}	t_stop;
 
 #endif
