@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/01 13:42:31 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:35:01 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,41 @@ typedef struct s_config
 	long	dongle_cooldown;
 	t_sched	sched;
 }	t_config;
+
+typedef struct s_dongle
+{
+	int				id;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
+	int				holder;
+	long			available_at;
+	long			next_ticket;
+	t_heap			queue;
+}	t_dongle;
+
+typedef struct s_coder
+{
+	int				id;
+	pthread_t		thread;
+	pthread_mutex_t	state_mutex;
+	long			last_compile_start;
+	int				compile_count;
+	t_dongle		*first_dongle;
+	t_dongle		*second_dongle;
+	t_sim			*sim;
+}	t_coder;
+
+typedef struct s_sim
+{
+	t_config		cfg;
+	long			start_time;
+	int				stop;
+	pthread_mutex_t	stop_mutex;
+	pthread_mutex_t	log_mutex;
+	t_dongle		*dongles;
+	t_coder			*coders;
+	pthread_t		monitor;
+}	t_sim;
 
 int	parse_args(int argc, char **argv, t_config *cfg);
 
