@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/02 14:46:03 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:03:18 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,9 @@
 
 # include "heap.h"
 # include <pthread.h>
+# include <sys/time.h>
+# include <time.h>
+# include <unistd.h>
 
 # define LOG_TAKE		"has taken a dongle"
 # define LOG_COMPILE	"is compiling"
@@ -72,7 +75,11 @@ typedef struct s_sim
 	int				coders_ready;
 }	t_sim;
 
-int		parse_args(int argc, char **argv, t_config *cfg);
-void	log_event(t_sim *sim, int coder_id, const char *msg);
+int				parse_args(int argc, char **argv, t_config *cfg);
+void			log_event(t_sim *sim, int coder_id, const char *msg);
+long			get_time_ms(void);
+long			sim_time_ms(long start_time);
+void			precise_sleep(t_sim *sim, long duration_ms);
+struct timespec	ms_to_abs_timespec(long target_ms);
 
 #endif
