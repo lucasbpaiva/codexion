@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/01 16:35:01 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:01:50 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define CODEXION_H
 
 # include "heap.h"
+# include <pthread.h>
 
 typedef struct s_config
 {
@@ -60,6 +61,9 @@ typedef struct s_sim
 	t_dongle		*dongles;
 	t_coder			*coders;
 	pthread_t		monitor;
+	int				sync_ready;
+	int				dongles_ready;
+	int				coders_ready;
 }	t_sim;
 
 int	parse_args(int argc, char **argv, t_config *cfg);
