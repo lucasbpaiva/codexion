@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/02 15:03:18 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:30:40 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,5 +81,8 @@ long			get_time_ms(void);
 long			sim_time_ms(long start_time);
 void			precise_sleep(t_sim *sim, long duration_ms);
 struct timespec	ms_to_abs_timespec(long target_ms);
+int				is_stopped(t_sim *sim);
+void			request_stop(t_sim *sim);
+void			wake_all_dongles(t_sim *sim);
 
 #endif
