@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/02 16:52:57 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:31:32 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,5 +88,9 @@ void			start_compile(t_coder *coder);
 long			get_deadline(t_coder *coder);
 int				get_compile_count(t_coder *coder);
 int				all_coders_done(t_sim *sim);
+int				dongle_acquire(t_coder *coder, t_dongle *dongle);
+void			dongle_release(t_dongle *dongle, long cooldown);
+int				take_dongles(t_coder *coder);
+void			release_dongles(t_coder *coder);
 
 #endif
