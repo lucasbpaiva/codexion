@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/03 17:25:17 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:53:20 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ typedef struct s_dongle
 	long			next_ticket;
 	t_heap			queue;
 }	t_dongle;
+
+typedef struct s_sim	t_sim;
 
 typedef struct s_coder
 {
@@ -96,5 +98,9 @@ void			*coder_routine(void *arg);
 void			*monitor_routine(void *arg);
 int				threads_start(t_sim *sim);
 void			threads_join(t_sim *sim);
+int				cleanup_sim(t_sim *sim, int ret);
+int				init_sync(t_sim *sim);
+int				init_dongles(t_sim *sim);
+int				init_coders(t_sim *sim);
 
 #endif
