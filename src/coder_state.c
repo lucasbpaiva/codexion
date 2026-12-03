@@ -6,12 +6,13 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:53:23 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/02 16:53:33 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:06:36 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/* updates last_compile_start and increments the compile count */
 void	start_compile(t_coder *coder)
 {
 	pthread_mutex_lock(&coder->state_mutex);
