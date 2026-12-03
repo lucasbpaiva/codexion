@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/03 15:54:51 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:25:17 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,5 +94,7 @@ int				take_dongles(t_coder *coder);
 void			release_dongles(t_coder *coder);
 void			*coder_routine(void *arg);
 void			*monitor_routine(void *arg);
+int				threads_start(t_sim *sim);
+void			threads_join(t_sim *sim);
 
 #endif
