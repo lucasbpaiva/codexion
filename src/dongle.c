@@ -6,14 +6,14 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:36:35 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/04 11:24:00 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:59:01 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
 /* Precondition: dongle->mutex must be locked by caller. */
-static int	dongle_enqueue(t_coder *coder, t_dongle *dongle)
+int	dongle_enqueue(t_coder *coder, t_dongle *dongle)
 {
 	t_heap_node	node;
 
@@ -63,11 +63,6 @@ static int	dongle_wait(t_coder *coder, t_dongle *dongle)
 int	dongle_acquire(t_coder *coder, t_dongle *dongle)
 {
 	pthread_mutex_lock(&dongle->mutex);
-	if (is_stopped(coder->sim) || dongle_enqueue(coder, dongle) != 0)
-	{
-		pthread_mutex_unlock(&dongle->mutex);
-		return (-1);
-	}
 	if (dongle_wait(coder, dongle) != 0)
 	{
 		pthread_mutex_unlock(&dongle->mutex);

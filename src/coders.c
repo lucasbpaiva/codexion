@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:43 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/04 11:26:33 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:04:57 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,14 @@
 */
 static void	*lone_coder(t_coder *coder)
 {
-	if (dongle_acquire(coder, coder->first_dongle) != 0)
+	int	err;
+
+	pthread_mutex_lock(&coder->first_dongle->mutex);
+	err = is_stopped(coder->sim);
+	if (!err)
+		err = dongle_enqueue(coder, coder->first_dongle);
+	pthread_mutex_unlock(&coder->first_dongle->mutex);
+	if (err != 0 || dongle_acquire(coder, coder->first_dongle) != 0)
 		return (NULL);
 	while (!is_stopped(coder->sim))
 		usleep(500);
