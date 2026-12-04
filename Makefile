@@ -6,7 +6,7 @@
 #    By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 14:24:34 by lbalderr          #+#    #+#              #
-#    Updated: 2026/12/01 14:50:58 by lbalderr         ###   ########.fr        #
+#    Updated: 2026/12/04 11:25:49 by lbalderr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,7 @@ SRCS		= $(SRC_DIR)/main.c \
 			  $(SRC_DIR)/logger.c \
 			  $(SRC_DIR)/dongle.c \
 			  $(SRC_DIR)/dongle_pair.c \
-			  $(SRC_DIR)/coder.c \
+			  $(SRC_DIR)/coders.c \
 			  $(SRC_DIR)/monitor.c \
 			  $(SRC_DIR)/threads.c
 
