@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:36:35 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/03 13:34:10 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:24:00 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	dongle_acquire(t_coder *coder, t_dongle *dongle)
 	heap_pop(&dongle->queue, NULL);
 	dongle->holder = coder->id;
 	pthread_mutex_unlock(&dongle->mutex);
-	log_status(coder->sim, coder->id, LOG_TAKE);
+	log_event(coder->sim, coder->id, LOG_TAKE);
 	return (0);
 }
 

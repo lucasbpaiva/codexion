@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:55:33 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/03 15:55:37 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:27:00 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	trigger_burnout(t_sim *sim, int coder_id)
 {
-	log_status(sim, coder_id, LOG_BURNOUT);
+	log_event(sim, coder_id, LOG_BURNOUT);
 	wake_all_dongles(sim);
 }
 

@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:43 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/03 15:28:25 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:26:33 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	do_compile(t_coder *coder)
 	if (is_stopped(sim))
 		return ;
 	start_compile(coder);
-	log_status(sim, coder->id, LOG_COMPILE);
+	log_event(sim, coder->id, LOG_COMPILE);
 	precise_sleep(sim, sim->cfg.time_to_compile);
 }
 
@@ -46,7 +46,7 @@ static void	do_debug(t_coder *coder)
 	sim = coder->sim;
 	if (is_stopped(sim))
 		return ;
-	log_status(sim, coder->id, LOG_DEBUG);
+	log_event(sim, coder->id, LOG_DEBUG);
 	precise_sleep(sim, sim->cfg.time_to_debug);
 }
 
@@ -57,7 +57,7 @@ static void	do_refactor(t_coder *coder)
 	sim = coder->sim;
 	if (is_stopped(sim))
 		return ;
-	log_status(sim, coder->id, LOG_REFACTOR);
+	log_event(sim, coder->id, LOG_REFACTOR);
 	precise_sleep(sim, sim->cfg.time_to_refactor);
 }
 
