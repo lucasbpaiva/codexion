@@ -6,17 +6,22 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:53:23 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/03 15:06:36 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:50:51 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* updates last_compile_start and increments the compile count */
-void	start_compile(t_coder *coder)
+void	reset_compile_timer(t_coder *coder)
 {
 	pthread_mutex_lock(&coder->state_mutex);
 	coder->last_compile_start = get_time_ms();
+	pthread_mutex_unlock(&coder->state_mutex);
+}
+
+void	increment_compile_count(t_coder *coder)
+{
+	pthread_mutex_lock(&coder->state_mutex);
 	coder->compile_count++;
 	pthread_mutex_unlock(&coder->state_mutex);
 }

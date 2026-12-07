@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:43 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/04 16:04:57 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:53:22 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,10 @@ static void	do_compile(t_coder *coder)
 	sim = coder->sim;
 	if (is_stopped(sim))
 		return ;
-	start_compile(coder);
+	reset_compile_timer(coder);
 	log_event(sim, coder->id, LOG_COMPILE);
 	precise_sleep(sim, sim->cfg.time_to_compile);
+	increment_compile_count(coder);
 }
 
 static void	do_debug(t_coder *coder)

@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:29 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/04 15:59:41 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:52:39 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,8 @@ struct timespec	ms_to_abs_timespec(long target_ms);
 int				is_stopped(t_sim *sim);
 void			request_stop(t_sim *sim);
 void			wake_all_dongles(t_sim *sim);
-void			start_compile(t_coder *coder);
+void			reset_compile_timer(t_coder *coder);
+void			increment_compile_count(t_coder *coder);
 long			get_deadline(t_coder *coder);
 int				get_compile_count(t_coder *coder);
 int				all_coders_done(t_sim *sim);
