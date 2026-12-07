@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:23 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/04 11:36:01 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:38:16 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,13 +55,13 @@ static int	parse_sched(const char *str, t_sched *sched)
 
 static int	parse_durations(char **argv, t_config *cfg)
 {
-	if (parse_strict_long(argv[2], 1, &cfg->time_to_burnout) != 0)
+	if (parse_strict_long(argv[2], 0, &cfg->time_to_burnout) != 0)
 		return (-1);
-	if (parse_strict_long(argv[3], 1, &cfg->time_to_compile) != 0)
+	if (parse_strict_long(argv[3], 0, &cfg->time_to_compile) != 0)
 		return (-1);
-	if (parse_strict_long(argv[4], 1, &cfg->time_to_debug) != 0)
+	if (parse_strict_long(argv[4], 0, &cfg->time_to_debug) != 0)
 		return (-1);
-	if (parse_strict_long(argv[5], 1, &cfg->time_to_refactor) != 0)
+	if (parse_strict_long(argv[5], 0, &cfg->time_to_refactor) != 0)
 		return (-1);
 	return (0);
 }
