@@ -181,18 +181,13 @@ All output goes through a single `log_event` function protected by `log_mutex`. 
 * **C. L. Liu, James W. Layland (1973):** *Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment*, JACM. Theoretical foundation of Earliest Deadline First scheduling.
 * **POSIX threads and Linux manual pages:** `pthreads(7)`, `pthread_mutex_lock(3p)`, `pthread_cond_wait(3p)`, `pthread_cond_timedwait(3p)`, `gettimeofday(2)`.
 * **Valgrind documentation:** *Memcheck* (leaks and invalid accesses) and *Helgrind* (data races and lock-order violations).
+* **Youtube playlist:** [Unix Threads in c](https://youtube.com/playlist?list=PLfqABt5AS4FmuQf70psXrsMLEDQXNkLq2&si=jH-KGQgo6LaVE47P)
+* **DEV Community article:** [Understanding Threads in Computing: A Practical Guide for Developers](https://dev.to/farhadrahimiklie/understanding-threads-in-computing-a-practical-guide-for-developers-20c2)
 
 ### Use of AI
 
-AI assistance (Gemini) was used as a technical thought partner and code-review aid, for the following tasks:
+AI assistance (Gemini and Claude) was used as a technical thought partner and code-review aid, for the following tasks:
 
-* **Concurrency and architecture review:** analyzing the lock-ordering invariants across `first_dongle` and `second_dongle`, identifying the dual-queue reservation (`reserve_pair`) that removes EDF priority inversions on odd-sized rings, and resolving a race between `compile_count` updates and `log_status`.
-* **Verification and stress-testing tooling:** designing the Python verification scripts (`verify_edge_cases.py`, `stress_test.py`) and a C fault-injection harness (`tests/fault_inject.c`) that sweeps simulated `malloc` and `pthread_create` failures under Valgrind Memcheck and Helgrind.
-* **Documentation:** structuring and refining the technical explanations in this `README.md`.
-
-All core C sources (`src/*.c`), headers (`includes/*.h`), data structures and `Makefile` rules were written, debugged and verified manually, in compliance with the 42 Norm.
-
-## Resources
-
-* **Youtube playlist:** [Unix Threads in c](https://youtube.com/playlist?list=PLfqABt5AS4FmuQf70psXrsMLEDQXNkLq2&si=jH-KGQgo6LaVE47P)
-* **DEV Community article:** [Understanding Threads in Computing: A Practical Guide for Developers](https://dev.to/farhadrahimiklie/understanding-threads-in-computing-a-practical-guide-for-developers-20c2)
+* **Concurrency and architecture review:** Analyzing the lock-ordering invariants across `first_dongle` and `second_dongle`, identifying the dual-queue reservation (`reserve_pair`) that removes EDF priority inversions on odd-sized rings, and resolving a race between `compile_count` updates and `log_status`.
+* **Verification and stress-testing tooling:** Designing verification scripts in Python and a C fault-injection harness that sweeps simulated `malloc` and `pthread_create` failures under Valgrind Memcheck and Helgrind.
+* **Documentation:** Structuring and refining the technical explanations as well as generating the image in this `README.md`.
