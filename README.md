@@ -2,7 +2,7 @@
 
 # Codexion
 <p align="center">
-  <img src="./img/dining_engineers.jpg" alt="Dining Software Engineers" width="500">
+  <img src="./img/dining_engineers.jpeg" alt="Dining Software Engineers" width="500">
   <br>
   <em>Clockwise from top: Alan Turing, Ada Lovelace, Edsger W. Dijkstra, Grace Hopper, and Linus Torvalds.</em>
 </p>
