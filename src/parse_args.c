@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:42:23 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/07 16:38:16 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:16:00 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,9 +45,9 @@ static int	parse_sched(const char *str, t_sched *sched)
 	if (!str)
 		return (-1);
 	if (strcmp(str, "fifo") == 0)
-		*sched = SCHED_FIFO;
+		*sched = CODEX_FIFO;
 	else if (strcmp(str, "edf") == 0)
-		*sched = SCHED_EDF;
+		*sched = CODEX_EDF;
 	else
 		return (-1);
 	return (0);

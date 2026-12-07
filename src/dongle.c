@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:36:35 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/12/04 15:59:01 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:14:55 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	dongle_enqueue(t_coder *coder, t_dongle *dongle)
 
 	node.coder_id = coder->id;
 	node.ticket = dongle->next_ticket++;
-	if (coder->sim->cfg.sched == SCHED_EDF)
+	if (coder->sim->cfg.sched == CODEX_EDF)
 		node.priority_key = get_deadline(coder);
 	else
 		node.priority_key = node.ticket;

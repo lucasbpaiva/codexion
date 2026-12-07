@@ -6,7 +6,7 @@
 /*   By: lbalderr <lbalderr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:17:31 by lbalderr          #+#    #+#             */
-/*   Updated: 2026/11/30 20:02:42 by lbalderr         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:07:40 by lbalderr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 
 typedef enum e_sched
 {
-	SCHED_FIFO,
-	SCHED_EDF
+	CODEX_FIFO,
+	CODEX_EDF
 }	t_sched;
 
 typedef struct s_heap_node
